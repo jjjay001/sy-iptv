@@ -1,278 +1,308 @@
 
-name: update-migu-iptv
+name: update-migu
 
 on:
-  schedule:
-    # 每2小时更新一次，尽量保持播放地址新鲜
-    - cron: '17 */2 * * *'
-
   workflow_dispatch:
-
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/update-migu.yml'
-      - 'scripts/merge_playlist.py'
+  schedule:
+    # 每2小时更新一次
+    - cron: '17 */2 * * *'
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-migu-iptv
+  group: update-migu
   cancel-in-progress: false
 
 jobs:
   update:
-    name: Update Direct Migu IPTV
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     steps:
-      # 1. 获取自己的仓库
+      # 1. 检出自己的仓库
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
 
       # 2. 安装 Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: ''
 
-      # 3. 检查文件
-      - name: Check repository files
+      # 3. 安装 Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 4. 下载咪咕解析项目
+      - name: Download Migu parser
         run: |
           set -e
-
-          test -f ShaanxiTV.m3u
-          test -f scripts/merge_playlist.py
-
-          echo "仓库文件检查通过"
-
-      # 4. 获取咪咕解析程序
-      - name: Checkout Migu extractor
-        run: |
-          set -e
-
-          git clone --depth 1 \
-            https://github.com/vipxb/migu.git \
-            /tmp/migu
-
-          test -f /tmp/migu/fetchURLByAndroid720p.js
-          test -f /tmp/migu/package-lock.json
-
-          echo "咪咕解析程序获取成功"
+          rm -rf /tmp/migu
+          git clone --depth 1 https://github.com/vipxb/migu.git /tmp/migu
+          echo "咪咕项目下载成功"
+          cd /tmp/migu
+          echo "当前版本："
+          git log -1 --oneline
 
       # 5. 安装依赖
-      - name: Install Migu dependencies
+      - name: Install dependencies
+        working-directory: /tmp/migu
         run: |
           set -e
-
-          cd /tmp/migu
-
           export PUPPETEER_SKIP_DOWNLOAD=true
-
           npm ci --omit=dev
 
-          echo "依赖安装完成"
-
-      # 6. 获取咪咕真实播放地址
-      - name: Extract direct Migu URLs
+      # 6. 给解析脚本增加 API 错误日志
+      - name: Enable Migu API debug
         run: |
           set -e
+          python - <<'PY'
+          from pathlib import Path
 
-          cd /tmp/migu
+          p = Path("/tmp/migu/fetchURLByAndroid720p.js")
+          s = p.read_text(encoding="utf-8")
 
+          old = '''      const resObj = await getAndroidURL720p(data[j].pID)
+
+                if (resObj.url != "") {'''
+
+          new = '''      const resObj = await getAndroidURL720p(data[j].pID)
+
+                // 输出咪咕 API 原始错误信息，便于定位失败原因
+                if (!resObj.url) {
+                  const detail = resObj.content
+                    ? JSON.stringify(resObj.content).slice(0, 2500)
+                    : JSON.stringify(resObj).slice(0, 2500)
+
+                  console.log(
+                    `[DEBUG] 频道=${data[j].name} PID=${data[j].pID} API响应=${detail}`
+                  )
+                }
+
+                if (resObj.url != "") {'''
+
+          if old not in s:
+              raise SystemExit(
+                  "无法匹配原始代码，停止修改，避免错误替换。"
+              )
+
+          s = s.replace(old, new, 1)
+          p.write_text(s, encoding="utf-8")
+          print("DEBUG 日志注入成功")
+          PY
+
+      # 7. 执行咪咕播放地址解析
+      - name: Extract direct Migu URLs
+        working-directory: /tmp/migu
+        timeout-minutes: 20
+        run: |
+          set -e
           echo "开始获取咪咕频道及播放地址"
-
           timeout 20m node fetchURLByAndroid720p.js
 
           echo "========== 解析结果 =========="
-
-          test -s interface.txt
-
-          ls -lh interface.txt
-
-          grep -c '^#EXTINF:' interface.txt || true
+          ls -lh interface.txt playback.xml
 
           echo "========== 播放地址预览 =========="
+          grep -E '^https?://' interface.txt | head -n 5 || true
 
-          grep -v '^#' interface.txt | head -n 10
-
-      # 7. 校验并复制播放列表
-      - name: Validate direct Migu playlist
+      # 8. 验证咪咕播放列表
+      - name: Validate Migu playlist
         run: |
           set -e
 
           python - <<'PY'
           from pathlib import Path
-          from urllib.parse import urlparse
           import re
           import sys
 
-          source = Path("/tmp/migu/interface.txt")
-          target = Path("MiguTV.m3u")
+          src = Path("/tmp/migu/interface.txt")
 
-          content = source.read_text(
-              encoding="utf-8-sig"
+          if not src.exists():
+              raise SystemExit("错误：interface.txt 不存在")
+
+          text = src.read_text(
+              encoding="utf-8-sig",
+              errors="replace"
           )
 
-          lines = [
-              line.strip()
-              for line in content.splitlines()
-              if line.strip()
-          ]
+          lines = [x.strip() for x in text.splitlines() if x.strip()]
 
           if not lines or not lines[0].startswith("#EXTM3U"):
-              raise SystemExit("错误：M3U 文件头无效")
-
-          channels = sum(
-              1 for line in lines
-              if line.startswith("#EXTINF:")
-          )
+              raise SystemExit("错误：M3U 文件头异常")
 
           urls = [
-              line for line in lines
-              if line.startswith(("http://", "https://"))
+              x for x in lines
+              if x.startswith(("http://", "https://"))
           ]
 
-          if channels < 30:
-              raise SystemExit(
-                  f"频道数量异常：{channels}，拒绝覆盖旧文件"
-              )
+          print(f"解析到播放地址：{len(urls)}")
 
+          # 防止只有少数频道成功时覆盖旧文件
           if len(urls) < 30:
               raise SystemExit(
-                  f"播放地址数量异常：{len(urls)}"
+                  f"频道数量异常：{len(urls)}，拒绝覆盖旧文件"
               )
 
-          bad = []
-
-          for url in urls:
-              host = (urlparse(url).hostname or "").lower()
-
-              if host in (
+          # 排除临时代理地址
+          bad = [
+              x for x in urls
+              if any(host in x.lower() for host in [
                   "127.0.0.1",
                   "localhost",
                   "0.0.0.0",
-                  "::1"
-              ):
-                  bad.append(url)
+                  "[::1]"
+              ])
+          ]
 
           if bad:
               raise SystemExit(
-                  "发现本地代理地址，拒绝生成播放列表："
-                  + bad[0]
+                  f"发现本地代理地址：{bad[:3]}"
               )
 
-          # 将 EPG 地址指向自己的仓库
-          content = re.sub(
-              r'x-tvg-url="[^"]*"',
-              'x-tvg-url="https://raw.githubusercontent.com/jjjay001/sy-iptv/main/playback.xml"',
-              content,
-              count=1
+          print("M3U 基础检查通过")
+          PY
+
+      # 9. 生成正式咪咕播放列表
+      - name: Generate Migu playlist
+        run: |
+          set -e
+
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          src = Path("/tmp/migu/interface.txt")
+          dst = Path("MiguTV.m3u")
+
+          text = src.read_text(
+              encoding="utf-8-sig",
+              errors="replace"
           )
 
-          target.write_text(
-              content,
+          # 将 EPG 地址改为自己仓库的地址
+          epg = (
+              "https://raw.githubusercontent.com/"
+              "jjjay001/sy-iptv/main/playback.xml"
+          )
+
+          lines = text.splitlines()
+
+          if lines and lines[0].startswith("#EXTM3U"):
+              lines[0] = re.sub(
+                  r'x-tvg-url="[^"]*"',
+                  f'x-tvg-url="{epg}"',
+                  lines[0]
+              )
+
+              if 'x-tvg-url="' not in lines[0]:
+                  lines[0] += f' x-tvg-url="{epg}"'
+
+          dst.write_text(
+              "\n".join(lines) + "\n",
               encoding="utf-8"
           )
 
-          print("========== 校验成功 ==========")
-          print(f"频道数量：{channels}")
-          print(f"播放地址数量：{len(urls)}")
-          print("本地代理地址：0")
-          print(f"输出文件：{target}")
+          print("MiguTV.m3u 生成成功")
           PY
 
-      # 8. 复制 EPG
-      - name: Copy EPG
-        run: |
-          set -e
+          cp /tmp/migu/playback.xml ./playback.xml
 
-          if [ -s /tmp/migu/playback.xml ]; then
-            cp /tmp/migu/playback.xml playback.xml
-            echo "EPG 更新成功"
-          else
-            echo "警告：没有生成 playback.xml"
-            if [ ! -s playback.xml ]; then
-              echo "当前没有可用 EPG 文件"
-            fi
-          fi
-
-      # 9. 合并陕西与咪咕
+      # 10. 合并陕西台和咪咕频道
       - name: Merge IPTV playlists
         run: |
           set -e
+
+          test -f ShaanxiTV.m3u
+          test -f MiguTV.m3u
+          test -f scripts/merge_playlist.py
 
           python scripts/merge_playlist.py \
             --input ShaanxiTV.m3u \
             --input MiguTV.m3u \
             --output IPTV.m3u
 
-      # 10. 最终检查
-      - name: Validate final playlists
+      # 11. 最终检查
+      - name: Final validation
         run: |
           set -e
 
-          test -s MiguTV.m3u
-          test -s IPTV.m3u
+          python - <<'PY'
+          from pathlib import Path
 
-          echo "========== 咪咕频道 =========="
-          grep -c '^#EXTINF:' MiguTV.m3u
+          for name in [
+              "MiguTV.m3u",
+              "IPTV.m3u",
+              "playback.xml"
+          ]:
+              p = Path(name)
 
-          echo "========== 陕西频道 =========="
-          grep -c '^#EXTINF:' ShaanxiTV.m3u
+              if not p.exists() or p.stat().st_size == 0:
+                  raise SystemExit(f"文件异常：{name}")
 
-          echo "========== 合并频道 =========="
-          grep -c '^#EXTINF:' IPTV.m3u
+              print(f"{name}: {p.stat().st_size} bytes")
 
-          echo "========== 检查本地地址 =========="
+          text = Path("MiguTV.m3u").read_text(
+              encoding="utf-8",
+              errors="replace"
+          )
 
-          if grep -Eqi \
-            '127\.0\.0\.1|localhost|0\.0\.0\.0' \
-            MiguTV.m3u IPTV.m3u; then
-            echo "发现本地地址，停止提交"
-            exit 1
-          fi
+          urls = [
+              x.strip()
+              for x in text.splitlines()
+              if x.strip().startswith(("http://", "https://"))
+          ]
 
-          echo "未发现本地代理地址"
+          print(f"咪咕频道数量：{len(urls)}")
 
-          ls -lh MiguTV.m3u IPTV.m3u
+          if len(urls) < 30:
+              raise SystemExit("咪咕频道数量不足，拒绝提交")
 
-      # 11. 提交更新
+          for url in urls:
+              if any(x in url.lower() for x in [
+                  "127.0.0.1",
+                  "localhost",
+                  "0.0.0.0"
+              ]):
+                  raise SystemExit(f"发现本地地址：{url}")
+
+          print("最终检查通过")
+          PY
+
+      # 12. 提交更新结果
       - name: Commit and push
-        if: success()
         run: |
           set -e
 
           git config user.name "github-actions[bot]"
-          git config user.email \
-            "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add MiguTV.m3u IPTV.m3u playback.xml
 
           if git diff --cached --quiet; then
-            echo "播放列表没有变化"
+            echo "播放列表没有变化，无需提交"
           else
-            git commit -m "Update direct Migu IPTV playlist"
-            git push origin main
+            git commit -m "Update Migu IPTV playlist"
+            git push
           fi
 
-      # 12. 失败时输出诊断信息
+      # 13. 失败时保留诊断日志
       - name: Failure diagnostics
         if: failure()
         run: |
-          echo "========== 失败诊断 =========="
+          echo "========== 咪咕诊断信息 =========="
 
-          if [ -d /tmp/migu ]; then
-            echo "========== 文件列表 =========="
-            ls -lah /tmp/migu | head -n 40
-
-            echo "========== 咪咕频道文件 =========="
-            if [ -f /tmp/migu/interface.txt ]; then
-              head -n 30 /tmp/migu/interface.txt
-            fi
+          if [ -f /tmp/migu/interface.txt ]; then
+            ls -lh /tmp/migu/interface.txt
+            echo "播放地址数量："
+            grep -cE '^https?://' /tmp/migu/interface.txt || true
           fi
+
+          echo "========== 旧文件保护 =========="
+          echo "本次失败不会提交不完整播放列表"
