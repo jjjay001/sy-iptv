@@ -1,0 +1,281 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="陕西卫视" group-title="陕西广电",陕西卫视
+http://stream.snrtv.com/sxbc-star-wTUWXZ.m3u8
+#EXTINF:-1 tvg-name="农林卫视" group-title="陕西广电",农林卫视
+http://stream.snrtv.com/sxbc-nl-nwJUX4.m3u8
+#EXTINF:-1 tvg-name="新闻资讯" group-title="陕西广电",新闻资讯
+http://stream.snrtv.com/sxbc-1-alvGSW.m3u8
+#EXTINF:-1 tvg-name="都市青春" group-title="陕西广电",都市青春
+http://stream.snrtv.com/sxbc-2-dnJS25.m3u8
+#EXTINF:-1 tvg-name="银龄频道" group-title="陕西广电",银龄频道
+http://stream.snrtv.com/sxbc-3-krsAKM.m3u8
+#EXTINF:-1 tvg-name="秦腔频道" group-title="陕西广电",秦腔频道
+http://stream.snrtv.com/sxbc-5-dekQTW.m3u8
+#EXTINF:-1 tvg-name="体育休闲" group-title="陕西广电",体育休闲
+http://stream.snrtv.com/sxbc-7-bgvAL2.m3u8
+#EXTINF:-1 tvg-name="西安综合" group-title="西安电视台",西安综合
+https://xatv-yt.xiancity.cn/live/1/index.m3u8
+#EXTINF:-1 tvg-name="西安都市" group-title="西安电视台",西安都市
+https://xatv-yt.xiancity.cn/live/2/index.m3u8
+#EXTINF:-1 tvg-name="西安影视" group-title="西安电视台",西安影视
+https://xatv-yt.xiancity.cn/live/4/index.m3u8
+#EXTINF:-1 tvg-name="西安丝路" group-title="西安电视台",西安丝路
+https://xatv-yt.xiancity.cn/live/5/index.m3u8
+#EXTINF:-1 tvg-id="iptv-announcement" tvg-name="欢迎使用 iPTV for iFansClub.com" tvg-logo="http://127.0.0.1:1905/assets/announcement-logo.png" group-title="公告",欢迎使用 iPTV for iFansClub.com
+http://127.0.0.1:1905/assets/announcement.mp4
+#EXTINF:-1 tvg-id="iptv-ysp-login-guide" tvg-name="央视频会员频道登录教程" tvg-logo="http://127.0.0.1:1905/assets/ysp-login-guide-logo.png" group-title="公告",央视频会员频道登录教程
+http://127.0.0.1:1905/assets/ysp-login-guide.mp4
+#EXTINF:-1 tvg-id="iptv-from-the-web-guide" tvg-name="「来源于网络」频道添加教程" tvg-logo="http://127.0.0.1:1905/assets/from-the-web-guide-logo.png" group-title="公告",「来源于网络」频道添加教程
+http://127.0.0.1:1905/assets/from-the-web-guide.mp4
+#EXTINF:-1 tvg-id="CCTV5体育" tvg-name="CCTV5体育" tvg-logo="http://127.0.0.1:1905/logo-cache/2f90e53607aa4c90838a.webp?v=1797044098739&from=source" group-title="体育",CCTV5体育
+http://127.0.0.1:1905/641886683
+#EXTINF:-1 tvg-id="CCTV5+体育赛事" tvg-name="CCTV5+体育赛事" tvg-logo="http://127.0.0.1:1905/logo-cache/7c56802b27036607cfb5.webp?v=1797044098739&from=source" group-title="体育",CCTV5+体育赛事
+http://127.0.0.1:1905/641886773
+#EXTINF:-1 tvg-id="赛事最经典" tvg-name="赛事最经典" tvg-logo="http://127.0.0.1:1905/logo-cache/76d11510dd4913cacb3d.webp?v=1797044098739&from=source" group-title="体育",赛事最经典
+http://127.0.0.1:1905/646596895
+#EXTINF:-1 tvg-id="体坛名栏汇" tvg-name="体坛名栏汇" tvg-logo="http://127.0.0.1:1905/logo-cache/21c05a8adc6a433c2a24.webp?v=1797044098739&from=source" group-title="体育",体坛名栏汇
+http://127.0.0.1:1905/629943305
+#EXTINF:-1 tvg-id="四海钓鱼" tvg-name="四海钓鱼" tvg-logo="http://127.0.0.1:1905/logo-cache/9d63e6bf08d14335fd97.webp?v=1797044098739&from=source" group-title="体育",四海钓鱼
+http://127.0.0.1:1905/637444975
+#EXTINF:-1 tvg-id="24小时城市联赛轮播台" tvg-name="24小时城市联赛轮播台" tvg-logo="http://127.0.0.1:1905/logo-cache/ff3c1fa021ac6562419a.webp?v=1797044098739&from=source" group-title="体育",24小时城市联赛轮播台
+http://127.0.0.1:1905/915512915
+#EXTINF:-1 tvg-id="快乐垂钓" tvg-name="快乐垂钓" tvg-logo="http://127.0.0.1:1905/logo-cache/182865966a57ef5ac264.webp?v=1797044098739&from=source" group-title="体育",快乐垂钓
+http://127.0.0.1:1905/961930263
+#EXTINF:-1 tvg-id="体育休闲频道" tvg-name="体育休闲频道" tvg-logo="http://127.0.0.1:1905/logo-cache/5789e46aadc94653ced8.webp?v=1797044098739&from=source" group-title="体育",体育休闲频道
+http://127.0.0.1:1905/626064707
+#EXTINF:-1 tvg-id="陕西体育休闲频道" tvg-name="陕西体育休闲频道" tvg-logo="http://127.0.0.1:1905/logo-cache/368cdfdf9e55d4072f42.webp?v=1797044098739&from=source" group-title="体育",陕西体育休闲频道
+http://127.0.0.1:1905/956909356
+#EXTINF:-1 tvg-id="武术世界" tvg-name="武术世界" tvg-logo="http://127.0.0.1:1905/logo-cache/a7e25f49b6c63a975a5a.webp?v=1797044098739&from=source" group-title="体育",武术世界
+http://127.0.0.1:1905/958475359
+#EXTINF:-1 tvg-id="CCTV1综合" tvg-name="CCTV1综合" tvg-logo="http://127.0.0.1:1905/logo-cache/af828afc94a335d9679f.webp?v=1797044098739&from=source" group-title="央视",CCTV1综合
+http://127.0.0.1:1905/608807420
+#EXTINF:-1 tvg-id="CCTV2财经" tvg-name="CCTV2财经" tvg-logo="http://127.0.0.1:1905/logo-cache/c2883c6cf59ac563cf74.webp?v=1797044098739&from=source" group-title="央视",CCTV2财经
+http://127.0.0.1:1905/631780532
+#EXTINF:-1 tvg-id="CCTV3综艺" tvg-name="CCTV3综艺" tvg-logo="http://127.0.0.1:1905/logo-cache/63b552d7fefc610e8144.webp?v=1797044098739&from=source" group-title="央视",CCTV3综艺
+http://127.0.0.1:1905/624878271
+#EXTINF:-1 tvg-id="CCTV4中文国际" tvg-name="CCTV4中文国际" tvg-logo="http://127.0.0.1:1905/logo-cache/4959e3d542f5b2f8c5fa.webp?v=1797044098739&from=source" group-title="央视",CCTV4中文国际
+http://127.0.0.1:1905/631780421
+#EXTINF:-1 tvg-id="CCTV6电影" tvg-name="CCTV6电影" tvg-logo="http://127.0.0.1:1905/logo-cache/1490e74775b749d55c2a.webp?v=1797044098739&from=source" group-title="央视",CCTV6电影
+http://127.0.0.1:1905/624878396
+#EXTINF:-1 tvg-id="CCTV7国防军事" tvg-name="CCTV7国防军事" tvg-logo="http://127.0.0.1:1905/logo-cache/2e8b1dd2aaa8e69992d7.webp?v=1797044098739&from=source" group-title="央视",CCTV7国防军事
+http://127.0.0.1:1905/673168121
+#EXTINF:-1 tvg-id="CCTV8电视剧" tvg-name="CCTV8电视剧" tvg-logo="http://127.0.0.1:1905/logo-cache/63139c6e2bad35baf7e3.webp?v=1797044098739&from=source" group-title="央视",CCTV8电视剧
+http://127.0.0.1:1905/624878356
+#EXTINF:-1 tvg-id="CCTV9纪录" tvg-name="CCTV9纪录" tvg-logo="http://127.0.0.1:1905/logo-cache/f4973c6c1acef549a4c9.webp?v=1797044098739&from=source" group-title="央视",CCTV9纪录
+http://127.0.0.1:1905/673168140
+#EXTINF:-1 tvg-id="CCTV10科教" tvg-name="CCTV10科教" tvg-logo="http://127.0.0.1:1905/logo-cache/3b3f6dc9a89b62ee46d3.webp?v=1797044098739&from=source" group-title="央视",CCTV10科教
+http://127.0.0.1:1905/624878405
+#EXTINF:-1 tvg-id="CCTV11戏曲" tvg-name="CCTV11戏曲" tvg-logo="http://127.0.0.1:1905/logo-cache/7e048e2ff3b7f45b3fe2.webp?v=1797044098739&from=source" group-title="央视",CCTV11戏曲
+http://127.0.0.1:1905/667987558
+#EXTINF:-1 tvg-id="CCTV12社会与法" tvg-name="CCTV12社会与法" tvg-logo="http://127.0.0.1:1905/logo-cache/cb232ba834085c0ce8d6.webp?v=1797044098739&from=source" group-title="央视",CCTV12社会与法
+http://127.0.0.1:1905/673168185
+#EXTINF:-1 tvg-id="CCTV13新闻" tvg-name="CCTV13新闻" tvg-logo="http://127.0.0.1:1905/logo-cache/760e683468f52693408c.webp?v=1797044098739&from=source" group-title="央视",CCTV13新闻
+http://127.0.0.1:1905/608807423
+#EXTINF:-1 tvg-id="CCTV14少儿" tvg-name="CCTV14少儿" tvg-logo="http://127.0.0.1:1905/logo-cache/03e36021237f54834768.webp?v=1797044098739&from=source" group-title="央视",CCTV14少儿
+http://127.0.0.1:1905/624878440
+#EXTINF:-1 tvg-id="CCTV15音乐" tvg-name="CCTV15音乐" tvg-logo="http://127.0.0.1:1905/logo-cache/4c9cfb9f495331ba5ac5.webp?v=1797044098739&from=source" group-title="央视",CCTV15音乐
+http://127.0.0.1:1905/673168223
+#EXTINF:-1 tvg-id="CCTV17农业农村" tvg-name="CCTV17农业农村" tvg-logo="http://127.0.0.1:1905/logo-cache/4b46c8faffcf6169c8c2.webp?v=1797044098739&from=source" group-title="央视",CCTV17农业农村
+http://127.0.0.1:1905/673168256
+#EXTINF:-1 tvg-id="CCTV4欧洲" tvg-name="CCTV4欧洲" tvg-logo="http://127.0.0.1:1905/logo-cache/620232e6daad0410b032.webp?v=1797044098739&from=source" group-title="央视",CCTV4欧洲
+http://127.0.0.1:1905/608807419
+#EXTINF:-1 tvg-id="CCTV4美洲" tvg-name="CCTV4美洲" tvg-logo="http://127.0.0.1:1905/logo-cache/d4073a292c02e77ee444.webp?v=1797044098739&from=source" group-title="央视",CCTV4美洲
+http://127.0.0.1:1905/608807416
+#EXTINF:-1 tvg-id="CGTN外语纪录" tvg-name="CGTN外语纪录" tvg-logo="http://127.0.0.1:1905/logo-cache/643c13c5d1ee85d60152.webp?v=1797044098739&from=source" group-title="央视",CGTN外语纪录
+http://127.0.0.1:1905/609006487
+#EXTINF:-1 tvg-id="CGTN阿拉伯语" tvg-name="CGTN阿拉伯语" tvg-logo="http://127.0.0.1:1905/logo-cache/4fe07a6e5fb2cb4bce95.webp?v=1797044098739&from=source" group-title="央视",CGTN阿拉伯语
+http://127.0.0.1:1905/609154345
+#EXTINF:-1 tvg-id="CGTN西班牙语" tvg-name="CGTN西班牙语" tvg-logo="http://127.0.0.1:1905/logo-cache/82c1a15582af0320dd5b.webp?v=1797044098739&from=source" group-title="央视",CGTN西班牙语
+http://127.0.0.1:1905/609006450
+#EXTINF:-1 tvg-id="CGTN法语" tvg-name="CGTN法语" tvg-logo="http://127.0.0.1:1905/logo-cache/7eb9a5ede40a0a39e2b6.webp?v=1797044098739&from=source" group-title="央视",CGTN法语
+http://127.0.0.1:1905/609006476
+#EXTINF:-1 tvg-id="CGTN俄语" tvg-name="CGTN俄语" tvg-logo="http://127.0.0.1:1905/logo-cache/9dbfa5a0dace5d36ca4e.webp?v=1797044098739&from=source" group-title="央视",CGTN俄语
+http://127.0.0.1:1905/609006446
+#EXTINF:-1 tvg-id="老故事" tvg-name="老故事" tvg-logo="http://127.0.0.1:1905/logo-cache/936c5fcfe1224fd06e28.webp?v=1797044098739&from=source" group-title="央视",老故事
+http://127.0.0.1:1905/884121956
+#EXTINF:-1 tvg-id="发现之旅" tvg-name="发现之旅" tvg-logo="http://127.0.0.1:1905/logo-cache/fd78b31bfdffd83d05ab.webp?v=1797044098739&from=source" group-title="央视",发现之旅
+http://127.0.0.1:1905/624878970
+#EXTINF:-1 tvg-id="CGTN" tvg-name="CGTN" tvg-logo="http://127.0.0.1:1905/logo-cache/f419523bbcb3e0d71eee.webp?v=1797044098739&from=source" group-title="央视",CGTN
+http://127.0.0.1:1905/609017205
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/6dc2d55ef0f2cb3a8ca1.webp?v=1797044098739&from=source" group-title="卫视",东方卫视
+http://127.0.0.1:1905/651632648
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/f2f083c0e7e4ac5ea379.webp?v=1797044098739&from=source" group-title="卫视",江苏卫视
+http://127.0.0.1:1905/623899368
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/06b56c9b7bc541ca2d6f.webp?v=1797044098739&from=source" group-title="卫视",广东卫视
+http://127.0.0.1:1905/608831231
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/b05a4a5c943d2bdde42f.webp?v=1797044098739&from=source" group-title="卫视",北京卫视
+http://127.0.0.1:1905/630287636
+#EXTINF:-1 tvg-id="辽宁卫视" tvg-name="辽宁卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/3e8f36788b53a8cb840c.webp?v=1797044098739&from=source" group-title="卫视",辽宁卫视
+http://127.0.0.1:1905/630291707
+#EXTINF:-1 tvg-id="河北卫视" tvg-name="河北卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/cf4cdaeee513acebe634.webp?v=1797044098739&from=source" group-title="卫视",河北卫视
+http://127.0.0.1:1905/962042070
+#EXTINF:-1 tvg-id="江西卫视" tvg-name="江西卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/3f439efdd8333cbd565d.webp?v=1797044098739&from=source" group-title="卫视",江西卫视
+http://127.0.0.1:1905/783847495
+#EXTINF:-1 tvg-id="河南卫视" tvg-name="河南卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/2a121b16a58550773f23.webp?v=1797044098739&from=source" group-title="卫视",河南卫视
+http://127.0.0.1:1905/790187291
+#EXTINF:-1 tvg-id="陕西卫视" tvg-name="陕西卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/805349f14246a73c5e8c.webp?v=1797044098739&from=source" group-title="卫视",陕西卫视
+http://127.0.0.1:1905/738910838
+#EXTINF:-1 tvg-id="大湾区卫视" tvg-name="大湾区卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/14b31d569e38a3c8f2e3.webp?v=1797044098739&from=source" group-title="卫视",大湾区卫视
+http://127.0.0.1:1905/608917627
+#EXTINF:-1 tvg-id="湖北卫视" tvg-name="湖北卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/e43bc7029cb3eea533f4.webp?v=1797044098739&from=source" group-title="卫视",湖北卫视
+http://127.0.0.1:1905/947472496
+#EXTINF:-1 tvg-id="吉林卫视" tvg-name="吉林卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/debf5bc7e3ed97fab5cf.webp?v=1797044098739&from=source" group-title="卫视",吉林卫视
+http://127.0.0.1:1905/947472500
+#EXTINF:-1 tvg-id="青海卫视" tvg-name="青海卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/879bf6f2c67991817763.webp?v=1797044098739&from=source" group-title="卫视",青海卫视
+http://127.0.0.1:1905/947472506
+#EXTINF:-1 tvg-id="东南卫视" tvg-name="东南卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/aef7780bb671b1f2f3c8.webp?v=1797044098739&from=source" group-title="卫视",东南卫视
+http://127.0.0.1:1905/849116810
+#EXTINF:-1 tvg-id="海南卫视" tvg-name="海南卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/13f28d02923ad31b1678.webp?v=1797044098739&from=source" group-title="卫视",海南卫视
+http://127.0.0.1:1905/947472502
+#EXTINF:-1 tvg-id="海峡卫视" tvg-name="海峡卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/dd7f59ff7ce1c208cf87.webp?v=1797044098739&from=source" group-title="卫视",海峡卫视
+http://127.0.0.1:1905/849119120
+#EXTINF:-1 tvg-id="中国农林卫视" tvg-name="中国农林卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/6e4a20357d7fd982d983.webp?v=1797044098739&from=source" group-title="卫视",中国农林卫视
+http://127.0.0.1:1905/956904896
+#EXTINF:-1 tvg-id="兵团卫视" tvg-name="兵团卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/40368f8eb30d2e0c333f.webp?v=1797044098739&from=source" group-title="卫视",兵团卫视
+http://127.0.0.1:1905/956923145
+#EXTINF:-1 tvg-id="宁夏卫视" tvg-name="宁夏卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/c7bfcdd2c2604dff7996.webp?v=1797044098739&from=source" group-title="卫视",宁夏卫视
+http://127.0.0.1:1905/738910535
+#EXTINF:-1 tvg-id="重庆卫视" tvg-name="重庆卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/d82658194bd2b36d196c.webp?v=1797044098739&from=source" group-title="卫视",重庆卫视
+http://127.0.0.1:1905/738910914
+#EXTINF:-1 tvg-id="三沙卫视" tvg-name="三沙卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/76d0e9e64c60ece02ae2.webp?v=1797044098739&from=source" group-title="卫视",三沙卫视
+http://127.0.0.1:1905/961023778
+#EXTINF:-1 tvg-id="黑龙江卫视" tvg-name="黑龙江卫视" tvg-logo="http://127.0.0.1:1905/logo-cache/dff711496f3a5a1526d1.webp?v=1797044098739&from=source" group-title="卫视",黑龙江卫视
+http://127.0.0.1:1905/738906901
+#EXTINF:-1 tvg-id="建党105周年巡礼" tvg-name="建党105周年巡礼" tvg-logo="http://127.0.0.1:1905/logo-cache/27362f5403f1dc570251.webp?v=1797044098739&from=source" group-title="影视",建党105周年巡礼
+http://127.0.0.1:1905/713600957
+#EXTINF:-1 tvg-id="经典香港电影" tvg-name="经典香港电影" tvg-logo="http://127.0.0.1:1905/logo-cache/ea5a3301a515b1a19905.webp?v=1797044098739&from=source" group-title="影视",经典香港电影
+http://127.0.0.1:1905/625703337
+#EXTINF:-1 tvg-id="新片放映厅" tvg-name="新片放映厅" tvg-logo="http://127.0.0.1:1905/logo-cache/b682807a340df66ad75b.webp?v=1797044098739&from=source" group-title="影视",新片放映厅
+http://127.0.0.1:1905/619495952
+#EXTINF:-1 tvg-id="CHC影迷电影" tvg-name="CHC影迷电影" tvg-logo="http://127.0.0.1:1905/logo-cache/30b605f449de5fcc329f.webp?v=1797044098739&from=source" group-title="影视",CHC影迷电影
+http://127.0.0.1:1905/952383261
+#EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="http://127.0.0.1:1905/logo-cache/3496b7d59da89b93e9ac.webp?v=1797044098739&from=source" group-title="影视",CHC动作电影
+http://127.0.0.1:1905/644368714
+#EXTINF:-1 tvg-id="CHC家庭影院" tvg-name="CHC家庭影院" tvg-logo="http://127.0.0.1:1905/logo-cache/b54393863efac90f51dc.webp?v=1797044098739&from=source" group-title="影视",CHC家庭影院
+http://127.0.0.1:1905/644368373
+#EXTINF:-1 tvg-id="和美乡途轮播台" tvg-name="和美乡途轮播台" tvg-logo="http://127.0.0.1:1905/logo-cache/4f089415dc57bef86121.webp?v=1797044098739&from=source" group-title="影视",和美乡途轮播台
+http://127.0.0.1:1905/713591450
+#EXTINF:-1 tvg-id="南方影视" tvg-name="南方影视" tvg-logo="http://127.0.0.1:1905/logo-cache/515f5bebb0d820a37f18.webp?v=1797044098739&from=source" group-title="影视",南方影视
+http://127.0.0.1:1905/614961829
+#EXTINF:-1 tvg-id="经典动画大集合" tvg-name="经典动画大集合" tvg-logo="http://127.0.0.1:1905/logo-cache/9496d7ecba6f8c230891.webp?v=1797044098739&from=source" group-title="少儿",经典动画大集合
+http://127.0.0.1:1905/629942219
+#EXTINF:-1 tvg-id="优漫卡通频道" tvg-name="优漫卡通频道" tvg-logo="http://127.0.0.1:1905/logo-cache/3f3a6c4fb770353e7ca1.webp?v=1797044098739&from=source" group-title="少儿",优漫卡通频道
+http://127.0.0.1:1905/626064703
+#EXTINF:-1 tvg-id="海南广播电视总台少儿频道" tvg-name="海南广播电视总台少儿频道" tvg-logo="http://127.0.0.1:1905/logo-cache/c8fb378b4aa7bc1c47fd.webp?v=1797044098739&from=source" group-title="少儿",海南广播电视总台少儿频道
+http://127.0.0.1:1905/962067523
+#EXTINF:-1 tvg-id="嘉佳卡通" tvg-name="嘉佳卡通" tvg-logo="http://127.0.0.1:1905/logo-cache/df97f999fb1aa1d8dd56.webp?v=1797044098739&from=source" group-title="少儿",嘉佳卡通
+http://127.0.0.1:1905/614952364
+#EXTINF:-1 tvg-id="CETV1" tvg-name="CETV1" tvg-logo="http://127.0.0.1:1905/logo-cache/f0637f1308d60cde23b7.webp?v=1797044098739&from=source" group-title="教育",CETV1
+http://127.0.0.1:1905/923287154
+#EXTINF:-1 tvg-id="CETV2" tvg-name="CETV2" tvg-logo="http://127.0.0.1:1905/logo-cache/00dda53cbadfcdb16aa2.webp?v=1797044098739&from=source" group-title="教育",CETV2
+http://127.0.0.1:1905/923287211
+#EXTINF:-1 tvg-id="CETV4" tvg-name="CETV4" tvg-logo="http://127.0.0.1:1905/logo-cache/e18ba5412d32b14fb91d.webp?v=1797044098739&from=source" group-title="教育",CETV4
+http://127.0.0.1:1905/923287339
+#EXTINF:-1 tvg-id="山东教育" tvg-name="山东教育" tvg-logo="http://127.0.0.1:1905/logo-cache/1986803be67876f800f4.webp?v=1797044098739&from=source" group-title="教育",山东教育
+http://127.0.0.1:1905/609154353
+#EXTINF:-1 tvg-id="书画频道" tvg-name="书画频道" tvg-logo="http://127.0.0.1:1905/logo-cache/28d04b241eeb321e692d.webp?v=1797044098739&from=source" group-title="教育",书画频道
+http://127.0.0.1:1905/968663920
+#EXTINF:-1 tvg-id="南京教科频道" tvg-name="南京教科频道" tvg-logo="http://127.0.0.1:1905/logo-cache/b5b913bb9ad69fd463cc.webp?v=1797044098739&from=source" group-title="教育",南京教科频道
+http://127.0.0.1:1905/838153729
+#EXTINF:-1 tvg-id="江苏教育" tvg-name="江苏教育" tvg-logo="http://127.0.0.1:1905/logo-cache/e7b3e787854fb289b822.webp?v=1797044098739&from=source" group-title="教育",江苏教育
+http://127.0.0.1:1905/628008321
+#EXTINF:-1 tvg-id="最强综艺趴" tvg-name="最强综艺趴" tvg-logo="http://127.0.0.1:1905/logo-cache/fb35daa86d2601c7b64b.webp?v=1797044098739&from=source" group-title="娱乐时尚",最强综艺趴
+http://127.0.0.1:1905/629942228
+#EXTINF:-1 tvg-id="中华特产" tvg-name="中华特产" tvg-logo="http://127.0.0.1:1905/logo-cache/bd87ff5446d5a5428a78.webp?v=1797044098739&from=source" group-title="文旅",中华特产
+http://127.0.0.1:1905/959986618
+#EXTINF:-1 tvg-id="环球旅游" tvg-name="环球旅游" tvg-logo="http://127.0.0.1:1905/logo-cache/0ff306c9835858c53f2c.webp?v=1797044098739&from=source" group-title="文旅",环球旅游
+http://127.0.0.1:1905/958475356
+#EXTINF:-1 tvg-id="熊猫频道01高清" tvg-name="熊猫频道01高清" tvg-logo="http://127.0.0.1:1905/logo-cache/304b118f658106980b9c.webp?v=1797044098739&from=source" group-title="iPanda",熊猫频道01高清
+http://127.0.0.1:1905/609158151
+#EXTINF:-1 tvg-id="熊猫频道1" tvg-name="熊猫频道1" tvg-logo="http://127.0.0.1:1905/logo-cache/b36da6a7ec6a53562eb7.webp?v=1797044098739&from=source" group-title="iPanda",熊猫频道1
+http://127.0.0.1:1905/608933610
+#EXTINF:-1 tvg-id="熊猫频道2" tvg-name="熊猫频道2" tvg-logo="http://127.0.0.1:1905/logo-cache/cf77db38bbb3e8a96291.webp?v=1797044098739&from=source" group-title="iPanda",熊猫频道2
+http://127.0.0.1:1905/608933640
+#EXTINF:-1 tvg-id="熊猫频道3" tvg-name="熊猫频道3" tvg-logo="http://127.0.0.1:1905/logo-cache/b1eea51a0d283dae2deb.webp?v=1797044098739&from=source" group-title="iPanda",熊猫频道3
+http://127.0.0.1:1905/608934619
+#EXTINF:-1 tvg-id="熊猫频道4" tvg-name="熊猫频道4" tvg-logo="http://127.0.0.1:1905/logo-cache/f71879f3ce46d820a300.webp?v=1797044098739&from=source" group-title="iPanda",熊猫频道4
+http://127.0.0.1:1905/608934721
+#EXTINF:-1 tvg-id="熊猫频道5" tvg-name="熊猫频道5" tvg-logo="http://127.0.0.1:1905/logo-cache/5450f6f25e53bbea77f1.webp?v=1797044098739&from=source" group-title="iPanda",熊猫频道5
+http://127.0.0.1:1905/608935104
+#EXTINF:-1 tvg-id="熊猫频道6" tvg-name="熊猫频道6" tvg-logo="http://127.0.0.1:1905/logo-cache/0cf5cb4838b321bcb031.webp?v=1797044098739&from=source" group-title="iPanda",熊猫频道6
+http://127.0.0.1:1905/608935797
+#EXTINF:-1 tvg-id="熊猫频道7" tvg-name="熊猫频道7" tvg-logo="http://127.0.0.1:1905/logo-cache/620e8a358a604ac92b79.webp?v=1797044098739&from=source" group-title="iPanda",熊猫频道7
+http://127.0.0.1:1905/609169286
+#EXTINF:-1 tvg-id="熊猫频道8" tvg-name="熊猫频道8" tvg-logo="http://127.0.0.1:1905/logo-cache/fb785082c1653ab320c5.webp?v=1797044098739&from=source" group-title="iPanda",熊猫频道8
+http://127.0.0.1:1905/609169287
+#EXTINF:-1 tvg-id="熊猫频道9" tvg-name="熊猫频道9" tvg-logo="http://127.0.0.1:1905/logo-cache/996f0b5bd853035ad082.webp?v=1797044098739&from=source" group-title="iPanda",熊猫频道9
+http://127.0.0.1:1905/609169226
+#EXTINF:-1 tvg-id="熊猫频道10" tvg-name="熊猫频道10" tvg-logo="http://127.0.0.1:1905/logo-cache/8b60c71e3e653a514e3e.webp?v=1797044098739&from=source" group-title="iPanda",熊猫频道10
+http://127.0.0.1:1905/609169285
+#EXTINF:-1 tvg-id="财富天下" tvg-name="财富天下" tvg-logo="http://127.0.0.1:1905/logo-cache/b6413fb5039b7a6704fe.webp?v=1797044098739&from=source" group-title="江苏",财富天下
+http://127.0.0.1:1905/956923159
+#EXTINF:-1 tvg-id="南京新闻综合频道" tvg-name="南京新闻综合频道" tvg-logo="http://127.0.0.1:1905/logo-cache/b0e1d6dfd3f78b8c4505.webp?v=1797044098739&from=source" group-title="江苏",南京新闻综合频道
+http://127.0.0.1:1905/838109047
+#EXTINF:-1 tvg-id="南京十八频道" tvg-name="南京十八频道" tvg-logo="http://127.0.0.1:1905/logo-cache/7bc2af554fd7180ddd12.webp?v=1797044098739&from=source" group-title="江苏",南京十八频道
+http://127.0.0.1:1905/838151753
+#EXTINF:-1 tvg-id="江苏城市频道" tvg-name="江苏城市频道" tvg-logo="http://127.0.0.1:1905/logo-cache/c13f8de4db9f257376ff.webp?v=1797044098739&from=source" group-title="江苏",江苏城市频道
+http://127.0.0.1:1905/626064714
+#EXTINF:-1 tvg-id="江苏国际" tvg-name="江苏国际" tvg-logo="http://127.0.0.1:1905/logo-cache/aec1db3d067d0dfd0f64.webp?v=1797044098739&from=source" group-title="江苏",江苏国际
+http://127.0.0.1:1905/626064674
+#EXTINF:-1 tvg-id="江苏影视频道" tvg-name="江苏影视频道" tvg-logo="http://127.0.0.1:1905/logo-cache/c3b97c8df94539859294.webp?v=1797044098739&from=source" group-title="江苏",江苏影视频道
+http://127.0.0.1:1905/626064697
+#EXTINF:-1 tvg-id="江苏综艺频道" tvg-name="江苏综艺频道" tvg-logo="http://127.0.0.1:1905/logo-cache/a022cd85558a209c7c2b.webp?v=1797044098739&from=source" group-title="江苏",江苏综艺频道
+http://127.0.0.1:1905/626065193
+#EXTINF:-1 tvg-id="公共新闻频道" tvg-name="公共新闻频道" tvg-logo="http://127.0.0.1:1905/logo-cache/d899bb0c894fffb3965f.webp?v=1797044098739&from=source" group-title="江苏",公共新闻频道
+http://127.0.0.1:1905/626064693
+#EXTINF:-1 tvg-id="盐城新闻综合" tvg-name="盐城新闻综合" tvg-logo="http://127.0.0.1:1905/logo-cache/d27f08b285e7339e58c9.webp?v=1797044098739&from=source" group-title="江苏",盐城新闻综合
+http://127.0.0.1:1905/639731825
+#EXTINF:-1 tvg-id="淮安新闻综合" tvg-name="淮安新闻综合" tvg-logo="http://127.0.0.1:1905/logo-cache/f87deed1c34fd89b7b38.webp?v=1797044098739&from=source" group-title="江苏",淮安新闻综合
+http://127.0.0.1:1905/639731826
+#EXTINF:-1 tvg-id="泰州新闻综合" tvg-name="泰州新闻综合" tvg-logo="http://127.0.0.1:1905/logo-cache/565b56563f3a24bfe417.webp?v=1797044098739&from=source" group-title="江苏",泰州新闻综合
+http://127.0.0.1:1905/639731818
+#EXTINF:-1 tvg-id="连云港新闻综合" tvg-name="连云港新闻综合" tvg-logo="http://127.0.0.1:1905/logo-cache/0075e162d03210685dc5.webp?v=1797044098739&from=source" group-title="江苏",连云港新闻综合
+http://127.0.0.1:1905/639731715
+#EXTINF:-1 tvg-id="宿迁新闻综合" tvg-name="宿迁新闻综合" tvg-logo="http://127.0.0.1:1905/logo-cache/f27fe52260364ac24ddc.webp?v=1797044098739&from=source" group-title="江苏",宿迁新闻综合
+http://127.0.0.1:1905/639731832
+#EXTINF:-1 tvg-id="徐州新闻综合" tvg-name="徐州新闻综合" tvg-logo="http://127.0.0.1:1905/logo-cache/c769099a9268258b444f.webp?v=1797044098739&from=source" group-title="江苏",徐州新闻综合
+http://127.0.0.1:1905/639731747
+#EXTINF:-1 tvg-id="南通新闻综合" tvg-name="南通新闻综合" tvg-logo="http://127.0.0.1:1905/logo-cache/aa7ff8307763a0c0cb14.webp?v=1797044098739&from=source" group-title="江苏",南通新闻综合
+http://127.0.0.1:1905/955227985
+#EXTINF:-1 tvg-id="宜兴新闻综合" tvg-name="宜兴新闻综合" tvg-logo="http://127.0.0.1:1905/logo-cache/65d773b0d82a090cefa2.webp?v=1797044098739&from=source" group-title="江苏",宜兴新闻综合
+http://127.0.0.1:1905/955227996
+#EXTINF:-1 tvg-id="溧水新闻综合" tvg-name="溧水新闻综合" tvg-logo="http://127.0.0.1:1905/logo-cache/1c0066bdba6b41fdfa26.webp?v=1797044098739&from=source" group-title="江苏",溧水新闻综合
+http://127.0.0.1:1905/639737327
+#EXTINF:-1 tvg-id="镇江新闻综合" tvg-name="镇江新闻综合" tvg-logo="http://127.0.0.1:1905/logo-cache/f2b4b0d7c8a0abbb9547.webp?v=1797044098739&from=source" group-title="江苏",镇江新闻综合
+http://127.0.0.1:1905/639731783
+#EXTINF:-1 tvg-id="陕西银龄频道" tvg-name="陕西银龄频道" tvg-logo="http://127.0.0.1:1905/logo-cache/2e02a8e4d5160f900daf.webp?v=1797044098739&from=source" group-title="陕西",陕西银龄频道
+http://127.0.0.1:1905/956909362
+#EXTINF:-1 tvg-id="陕西都市青春频道" tvg-name="陕西都市青春频道" tvg-logo="http://127.0.0.1:1905/logo-cache/feec5f72c9f3c86becd3.webp?v=1797044098739&from=source" group-title="陕西",陕西都市青春频道
+http://127.0.0.1:1905/956909358
+#EXTINF:-1 tvg-id="陕西秦腔频道" tvg-name="陕西秦腔频道" tvg-logo="http://127.0.0.1:1905/logo-cache/c954bc4a061269ce38f9.webp?v=1797044098739&from=source" group-title="陕西",陕西秦腔频道
+http://127.0.0.1:1905/956909303
+#EXTINF:-1 tvg-id="陕西新闻资讯频道" tvg-name="陕西新闻资讯频道" tvg-logo="http://127.0.0.1:1905/logo-cache/d1ce006373df25a24007.webp?v=1797044098739&from=source" group-title="陕西",陕西新闻资讯频道
+http://127.0.0.1:1905/956909289
+#EXTINF:-1 tvg-id="梨园频道" tvg-name="梨园频道" tvg-logo="http://127.0.0.1:1905/logo-cache/8498e158b0c2d5e95836.webp?v=1797044098739&from=source" group-title="河南",梨园频道
+http://127.0.0.1:1905/961930369
+#EXTINF:-1 tvg-id="上海新闻综合" tvg-name="上海新闻综合" tvg-logo="http://127.0.0.1:1905/logo-cache/05f2f915966622507aca.webp?v=1797044098739&from=source" group-title="上海",上海新闻综合
+http://127.0.0.1:1905/651632657
+#EXTINF:-1 tvg-id="上视东方影视" tvg-name="上视东方影视" tvg-logo="http://127.0.0.1:1905/logo-cache/8cdb9dc6af101d2ad2cc.webp?v=1797044098739&from=source" group-title="上海",上视东方影视
+http://127.0.0.1:1905/617290047
+#EXTINF:-1 tvg-id="第一财经" tvg-name="第一财经" tvg-logo="http://127.0.0.1:1905/logo-cache/7e886e28dac1818d9d21.webp?v=1797044098739&from=source" group-title="上海",第一财经
+http://127.0.0.1:1905/608780988
+#EXTINF:-1 tvg-id="海南广播电视总台新闻频道" tvg-name="海南广播电视总台新闻频道" tvg-logo="http://127.0.0.1:1905/logo-cache/81947fe01daa74ad69ac.webp?v=1797044098739&from=source" group-title="海南",海南广播电视总台新闻频道
+http://127.0.0.1:1905/962067517
+#EXTINF:-1 tvg-id="海南广播电视总台自贸频道" tvg-name="海南广播电视总台自贸频道" tvg-logo="http://127.0.0.1:1905/logo-cache/a10bb1f612dfd5bc102b.webp?v=1797044098739&from=source" group-title="海南",海南广播电视总台自贸频道
+http://127.0.0.1:1905/962045226
+#EXTINF:-1 tvg-id="海南广播电视总台社会与法频道" tvg-name="海南广播电视总台社会与法频道" tvg-logo="http://127.0.0.1:1905/logo-cache/45490507446fe0dc3a45.webp?v=1797044098739&from=source" group-title="海南",海南广播电视总台社会与法频道
+http://127.0.0.1:1905/962045223
+#EXTINF:-1 tvg-id="海南广播电视总台文旅频道" tvg-name="海南广播电视总台文旅频道" tvg-logo="http://127.0.0.1:1905/logo-cache/14fa189e5b21be18aa3e.webp?v=1797044098739&from=source" group-title="海南",海南广播电视总台文旅频道
+http://127.0.0.1:1905/962067526
+#EXTINF:-1 tvg-id="广东珠江频道" tvg-name="广东珠江频道" tvg-logo="http://127.0.0.1:1905/logo-cache/04a522dd5e8bc9bf4f42.webp?v=1797044098739&from=source" group-title="广东",广东珠江频道
+http://127.0.0.1:1905/639731952
+#EXTINF:-1 tvg-id="吉林生活频道" tvg-name="吉林生活频道" tvg-logo="http://127.0.0.1:1905/logo-cache/186762023fcdd145728e.webp?v=1797044098739&from=source" group-title="吉林",吉林生活频道
+http://127.0.0.1:1905/968553133
+#EXTINF:-1 tvg-id="吉林综艺文化频道" tvg-name="吉林综艺文化频道" tvg-logo="http://127.0.0.1:1905/logo-cache/1abcfcd811251a83de62.webp?v=1797044098739&from=source" group-title="吉林",吉林综艺文化频道
+http://127.0.0.1:1905/968553163
+#EXTINF:-1 tvg-id="吉林乡村频道" tvg-name="吉林乡村频道" tvg-logo="http://127.0.0.1:1905/logo-cache/9869d73c5104a4ef6bdb.webp?v=1797044098739&from=source" group-title="吉林",吉林乡村频道
+http://127.0.0.1:1905/968553176
+#EXTINF:-1 tvg-id="吉林影视频道" tvg-name="吉林影视频道" tvg-logo="http://127.0.0.1:1905/logo-cache/cd3e2a40e6490778df2d.webp?v=1797044098739&from=source" group-title="吉林",吉林影视频道
+http://127.0.0.1:1905/968553184
+#EXTINF:-1 tvg-id="吉林都市频道" tvg-name="吉林都市频道" tvg-logo="http://127.0.0.1:1905/logo-cache/6b53a15af01b2d9d713b.webp?v=1797044098739&from=source" group-title="吉林",吉林都市频道
+http://127.0.0.1:1905/968553190
