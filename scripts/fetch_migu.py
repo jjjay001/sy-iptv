@@ -7,24 +7,24 @@ import os
 import sys
 import time
 import urllib.request
+import urllib.error
 from pathlib import Path
 
 
-def fetch(url, timeout):
+def fetch(url):
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 IPTV-Migu-Updater/1.0",
+            "User-Agent": "Mozilla/5.0",
             "Accept": "*/*",
         },
     )
 
-    with urllib.request.urlopen(
-        request, timeout=timeout
-    ) as response:
-        data = response.read()
+    with urllib.request.urlopen(request, timeout=30) as response:
+        body = response.read()
+        content_type = response.headers.get("Content-Type", "")
 
-    return data.decode("utf-8-sig", errors="replace")
+    return body, content_type
 
 
 def validate_m3u(content):
@@ -34,22 +34,23 @@ def validate_m3u(content):
         if line.strip()
     ]
 
-    if not lines or lines[0] != "#EXTM3U":
-        raise ValueError("Invalid M3U header")
+    if not lines or not lines[0].startswith("#EXTM3U"):
+        preview = content[:500].replace("\n", "\\n")
+        raise ValueError(
+            f"Invalid M3U response. Content preview: {preview}"
+        )
 
     channels = 0
     pending = False
 
-    for line in lines:
+    for line in lines[1:]:
         if line.startswith("#EXTINF:"):
             pending = True
+
         elif pending and not line.startswith("#"):
             if line.startswith(("http://", "https://")):
                 channels += 1
                 pending = False
-
-    if channels < 1:
-        raise ValueError("No valid channels found")
 
     return channels
 
@@ -59,7 +60,7 @@ def main():
 
     parser.add_argument("--url", required=True)
     parser.add_argument("--output", default="MiguTV.m3u")
-    parser.add_argument("--timeout", type=int, default=900)
+    parser.add_argument("--timeout", type=int, default=180)
 
     args = parser.parse_args()
 
@@ -72,29 +73,47 @@ def main():
         try:
             print("Fetching:", args.url)
 
-            content = fetch(args.url, 30)
+            body, content_type = fetch(args.url)
+
+            content = body.decode(
+                "utf-8-sig",
+                errors="replace"
+            )
+
+            print("Content-Type:", content_type)
+            print("Response bytes:", len(body))
+            print("Response preview:", repr(content[:300]))
+
             count = validate_m3u(content)
 
-            # 原子写入，失败不覆盖旧文件
-            temp = output.with_suffix(output.suffix + ".tmp")
+            if count < 1:
+                raise RuntimeError("M3U contains no playable channels")
+
+            temp = output.with_suffix(".m3u.tmp")
+
             temp.write_text(
                 content.rstrip() + "\n",
                 encoding="utf-8"
             )
+
             os.replace(temp, output)
 
-            print(f"Success: {count} channels")
+            print(f"SUCCESS: {count} channels")
             print(f"Saved: {output}")
 
             return
 
+        except ValueError:
+            # 非 M3U 响应属于明确错误，不再浪费15分钟重试
+            raise
+
         except Exception as exc:
             last_error = exc
-            print("Waiting for Migu service:", exc)
+            print("Temporary failure:", repr(exc))
             time.sleep(15)
 
     raise RuntimeError(
-        f"Migu fetch failed: {last_error}"
+        f"Fetch timeout: {last_error}"
     )
 
 
