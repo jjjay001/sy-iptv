@@ -1,0 +1,99 @@
+
+name: update-migu-iptv
+
+on:
+  schedule:
+    # UTC 01:17、07:17、13:17、19:17
+    # 北京时间 09:17、15:17、21:17、次日 03:17
+    - cron: '17 */6 * * *'
+
+  workflow_dispatch:
+
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-migu.yml'
+      - 'scripts/fetch_migu.py'
+      - 'scripts/merge_playlist.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-migu-iptv
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Start Migu parser
+        run: |
+          docker pull akiralereal/iptv:latest
+
+          docker run -d \
+            --name migu-parser \
+            -p 1905:1905 \
+            -e mport=1905 \
+            -e mrateType=3 \
+            -e mupdateInterval=8 \
+            -e mrefreshToken=false \
+            -e mdataDir=/migu/data \
+            -e mblank=true \
+            -e menableMigu=true \
+            -e menableBuiltInSources=false \
+            -e menableBuiltInSubscriptions=false \
+            akiralereal/iptv:latest
+
+      - name: Fetch Migu playlist
+        run: |
+          python scripts/fetch_migu.py \
+            --url http://127.0.0.1:1905/m3u \
+            --output MiguTV.m3u \
+            --timeout 900
+
+      - name: Merge IPTV playlists
+        run: |
+          python scripts/merge_playlist.py \
+            --input ShaanxiTV.m3u \
+            --input MiguTV.m3u \
+            --output IPTV.m3u
+
+      - name: Show playlist statistics
+        run: |
+          echo "===== Migu channels ====="
+          grep -c '^#EXTINF' MiguTV.m3u || true
+
+          echo "===== Total channels ====="
+          grep -c '^#EXTINF' IPTV.m3u || true
+
+      - name: Stop temporary container
+        if: always()
+        run: |
+          docker logs migu-parser --tail 80 || true
+          docker rm -f migu-parser || true
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add MiguTV.m3u IPTV.m3u
+
+          if git diff --cached --quiet; then
+            echo "Playlist unchanged."
+          else
+            git commit -m "Update Migu IPTV playlist"
+            git push
+          fi
