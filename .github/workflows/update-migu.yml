@@ -30,13 +30,13 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      # 1. 获取仓库
+      # 1. 拉取仓库
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
           fetch-depth: 1
 
-      # 2. 安装 Python
+      # 2. 配置 Python
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
@@ -51,9 +51,9 @@ jobs:
           test -f scripts/merge_playlist.py
           test -f ShaanxiTV.m3u
 
-          echo "All required files exist."
+          echo "所有必要文件检查通过"
 
-      # 4. 拉取咪咕 Docker 镜像
+      # 4. 拉取咪咕解析镜像
       - name: Pull Migu Docker image
         run: |
           docker pull akiralereal/iptv:latest
@@ -77,73 +77,95 @@ jobs:
             -e menableBuiltInSubscriptions=false \
             akiralereal/iptv:latest
 
-          echo "Waiting for Migu service..."
+          echo "咪咕解析服务已启动"
+
+          echo "等待 interface.txt 生成..."
 
           READY=false
 
-          for i in $(seq 1 30); do
+          for i in $(seq 1 48); do
 
             RUNNING=$(docker inspect \
-              -f '{{.State.Running}}' migu-parser)
+              -f '{{.State.Running}}' migu-parser 2>/dev/null || echo false)
 
             if [ "$RUNNING" != "true" ]; then
-              echo "Container exited unexpectedly!"
-              docker logs migu-parser
+              echo "容器异常退出"
+              docker logs migu-parser --tail 200
               exit 1
             fi
 
-            if curl -fsS \
-              --max-time 5 \
-              http://127.0.0.1:1905/admin \
-              >/dev/null 2>&1; then
+            if docker exec migu-parser sh -c \
+              'test -s /iptv/data/interface.txt' 2>/dev/null; then
 
+              echo "interface.txt 已生成"
               READY=true
-              echo "HTTP service is ready."
               break
+
             fi
 
-            sleep 2
+            echo "等待中：$i/48"
+            sleep 10
+
           done
 
           if [ "$READY" != "true" ]; then
-            echo "Migu service startup timeout."
-            docker logs migu-parser --tail 150
+
+            echo "等待超时：interface.txt 未生成"
+
+            echo "========== 数据目录 =========="
+
+            docker exec migu-parser sh -c \
+              'ls -lah /iptv/data; find /iptv/data -maxdepth 2 -type f' \
+              || true
+
+            echo "========== 容器日志 =========="
+
+            docker logs migu-parser --tail 250
+
             exit 1
           fi
 
-      # 6. 输出 Docker 日志及接口响应
+      # 6. 检查咪咕播放列表接口
       - name: Diagnose Migu service
         run: |
+          set -e
+
           echo "========== Docker status =========="
           docker ps -a
 
-          echo "========== Docker logs =========="
-          docker logs migu-parser --tail 150
+          echo "========== Migu data directory =========="
+
+          docker exec migu-parser sh -c \
+            'ls -lah /iptv/data'
+
+          echo "========== interface.txt =========="
+
+          docker exec migu-parser sh -c \
+            'wc -c /iptv/data/interface.txt'
 
           echo "========== M3U response =========="
 
-          curl -sS \
-            --max-time 30 \
+          curl -sS --max-time 30 \
             -D /tmp/migu_headers.txt \
-            http://127.0.0.1:1905/m3u \
-            -o /tmp/migu_response.txt || true
+            http://127.0.0.1:1905/interface.m3u \
+            -o /tmp/migu_response.txt
 
           echo "========== HTTP headers =========="
-          cat /tmp/migu_headers.txt || true
+          cat /tmp/migu_headers.txt
 
           echo "========== Response preview =========="
-          head -c 1000 /tmp/migu_response.txt || true
+          head -c 1000 /tmp/migu_response.txt
           echo
 
-      # 7. 抓取咪咕频道
+      # 7. 获取咪咕播放列表
       - name: Fetch Migu playlist
         run: |
           python scripts/fetch_migu.py \
-            --url http://127.0.0.1:1905/m3u \
+            --url http://127.0.0.1:1905/interface.m3u \
             --output MiguTV.m3u \
             --timeout 180
 
-      # 8. 检查咪咕频道数量
+      # 8. 校验咪咕播放列表
       - name: Validate Migu playlist
         run: |
           set -e
@@ -154,14 +176,14 @@ jobs:
 
           COUNT=$(grep -c '^#EXTINF:' MiguTV.m3u || true)
 
-          echo "Migu channel count: $COUNT"
+          echo "咪咕频道数量：$COUNT"
 
           if [ "$COUNT" -lt 1 ]; then
-            echo "No Migu channels found!"
+            echo "没有获取到咪咕频道"
             exit 1
           fi
 
-      # 9. 合并陕西及咪咕频道
+      # 9. 合并陕西台和咪咕频道
       - name: Merge IPTV playlists
         run: |
           python scripts/merge_playlist.py \
@@ -169,46 +191,47 @@ jobs:
             --input MiguTV.m3u \
             --output IPTV.m3u
 
-      # 10. 统计播放列表
+      # 10. 输出播放列表统计
       - name: Playlist statistics
         run: |
-          echo "========== Shaanxi =========="
+          echo "========== 陕西频道 =========="
           grep -c '^#EXTINF:' ShaanxiTV.m3u || true
 
-          echo "========== Migu =========="
+          echo "========== 咪咕频道 =========="
           grep -c '^#EXTINF:' MiguTV.m3u || true
 
-          echo "========== Total =========="
+          echo "========== 合并后频道 =========="
           grep -c '^#EXTINF:' IPTV.m3u || true
 
-          echo "========== Files =========="
+          echo "========== 文件大小 =========="
           ls -lh ShaanxiTV.m3u MiguTV.m3u IPTV.m3u
 
-      # 11. 无论成功失败都清理容器
+      # 11. 输出最终日志并清理容器
       - name: Stop Migu parser
         if: always()
         run: |
           echo "========== Final Docker logs =========="
-          docker logs migu-parser --tail 100 || true
+
+          docker logs migu-parser --tail 150 || true
+
+          echo "========== Remove container =========="
 
           docker rm -f migu-parser || true
 
-      # 12. 提交更新
+      # 12. 提交更新后的播放列表
       - name: Commit and push
         if: success()
         run: |
           set -e
 
-          git config user.name \
-            "github-actions[bot]"
-
+          git config user.name "github-actions[bot]"
           git config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add MiguTV.m3u IPTV.m3u
 
           if git diff --cached --quiet; then
-            echo "Playlist unchanged."
+            echo "播放列表没有变化，无需提交"
           else
             git commit -m "Update Migu IPTV playlist"
             git push origin main
