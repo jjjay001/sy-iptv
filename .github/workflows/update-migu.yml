@@ -3,8 +3,8 @@ name: update-migu-iptv
 
 on:
   schedule:
-    # 北京时间 09:17、15:17、21:17、03:17
-    - cron: '17 1,7,13,19 * * *'
+    # 每2小时更新一次，尽量保持播放地址新鲜
+    - cron: '17 */2 * * *'
 
   workflow_dispatch:
 
@@ -13,7 +13,6 @@ on:
       - main
     paths:
       - '.github/workflows/update-migu.yml'
-      - 'scripts/fetch_migu.py'
       - 'scripts/merge_playlist.py'
 
 permissions:
@@ -25,200 +24,225 @@ concurrency:
 
 jobs:
   update:
-    name: Update Migu IPTV
+    name: Update Direct Migu IPTV
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
-      # 1. 拉取仓库
+      # 1. 获取自己的仓库
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
           fetch-depth: 1
 
-      # 2. 配置 Python
-      - name: Setup Python
-        uses: actions/setup-python@v6
+      # 2. 安装 Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
+          node-version: '22'
 
-      # 3. 检查必要文件
-      - name: Check files
+      # 3. 检查文件
+      - name: Check repository files
         run: |
           set -e
 
-          test -f scripts/fetch_migu.py
-          test -f scripts/merge_playlist.py
           test -f ShaanxiTV.m3u
+          test -f scripts/merge_playlist.py
 
-          echo "所有必要文件检查通过"
+          echo "仓库文件检查通过"
 
-      # 4. 拉取咪咕解析镜像
-      - name: Pull Migu Docker image
-        run: |
-          docker pull akiralereal/iptv:latest
-
-      # 5. 启动咪咕解析服务
-      - name: Start Migu parser
+      # 4. 获取咪咕解析程序
+      - name: Checkout Migu extractor
         run: |
           set -e
 
-          docker run -d \
-            --init \
-            --name migu-parser \
-            -p 1905:1905 \
-            -e mport=1905 \
-            -e mrateType=3 \
-            -e mupdateInterval=8 \
-            -e mrefreshToken=false \
-            -e mblank=true \
-            -e menableMigu=true \
-            -e menableBuiltInSources=false \
-            -e menableBuiltInSubscriptions=false \
-            akiralereal/iptv:latest
+          git clone --depth 1 \
+            https://github.com/vipxb/migu.git \
+            /tmp/migu
 
-          echo "咪咕解析服务已启动"
+          test -f /tmp/migu/fetchURLByAndroid720p.js
+          test -f /tmp/migu/package-lock.json
 
-          echo "等待 interface.txt 生成..."
+          echo "咪咕解析程序获取成功"
 
-          READY=false
+      # 5. 安装依赖
+      - name: Install Migu dependencies
+        run: |
+          set -e
 
-          for i in $(seq 1 48); do
+          cd /tmp/migu
 
-            RUNNING=$(docker inspect \
-              -f '{{.State.Running}}' migu-parser 2>/dev/null || echo false)
+          export PUPPETEER_SKIP_DOWNLOAD=true
 
-            if [ "$RUNNING" != "true" ]; then
-              echo "容器异常退出"
-              docker logs migu-parser --tail 200
-              exit 1
+          npm ci --omit=dev
+
+          echo "依赖安装完成"
+
+      # 6. 获取咪咕真实播放地址
+      - name: Extract direct Migu URLs
+        run: |
+          set -e
+
+          cd /tmp/migu
+
+          echo "开始获取咪咕频道及播放地址"
+
+          timeout 20m node fetchURLByAndroid720p.js
+
+          echo "========== 解析结果 =========="
+
+          test -s interface.txt
+
+          ls -lh interface.txt
+
+          grep -c '^#EXTINF:' interface.txt || true
+
+          echo "========== 播放地址预览 =========="
+
+          grep -v '^#' interface.txt | head -n 10
+
+      # 7. 校验并复制播放列表
+      - name: Validate direct Migu playlist
+        run: |
+          set -e
+
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlparse
+          import re
+          import sys
+
+          source = Path("/tmp/migu/interface.txt")
+          target = Path("MiguTV.m3u")
+
+          content = source.read_text(
+              encoding="utf-8-sig"
+          )
+
+          lines = [
+              line.strip()
+              for line in content.splitlines()
+              if line.strip()
+          ]
+
+          if not lines or not lines[0].startswith("#EXTM3U"):
+              raise SystemExit("错误：M3U 文件头无效")
+
+          channels = sum(
+              1 for line in lines
+              if line.startswith("#EXTINF:")
+          )
+
+          urls = [
+              line for line in lines
+              if line.startswith(("http://", "https://"))
+          ]
+
+          if channels < 30:
+              raise SystemExit(
+                  f"频道数量异常：{channels}，拒绝覆盖旧文件"
+              )
+
+          if len(urls) < 30:
+              raise SystemExit(
+                  f"播放地址数量异常：{len(urls)}"
+              )
+
+          bad = []
+
+          for url in urls:
+              host = (urlparse(url).hostname or "").lower()
+
+              if host in (
+                  "127.0.0.1",
+                  "localhost",
+                  "0.0.0.0",
+                  "::1"
+              ):
+                  bad.append(url)
+
+          if bad:
+              raise SystemExit(
+                  "发现本地代理地址，拒绝生成播放列表："
+                  + bad[0]
+              )
+
+          # 将 EPG 地址指向自己的仓库
+          content = re.sub(
+              r'x-tvg-url="[^"]*"',
+              'x-tvg-url="https://raw.githubusercontent.com/jjjay001/sy-iptv/main/playback.xml"',
+              content,
+              count=1
+          )
+
+          target.write_text(
+              content,
+              encoding="utf-8"
+          )
+
+          print("========== 校验成功 ==========")
+          print(f"频道数量：{channels}")
+          print(f"播放地址数量：{len(urls)}")
+          print("本地代理地址：0")
+          print(f"输出文件：{target}")
+          PY
+
+      # 8. 复制 EPG
+      - name: Copy EPG
+        run: |
+          set -e
+
+          if [ -s /tmp/migu/playback.xml ]; then
+            cp /tmp/migu/playback.xml playback.xml
+            echo "EPG 更新成功"
+          else
+            echo "警告：没有生成 playback.xml"
+            if [ ! -s playback.xml ]; then
+              echo "当前没有可用 EPG 文件"
             fi
-
-            if docker exec migu-parser sh -c \
-              'test -s /iptv/data/interface.txt' 2>/dev/null; then
-
-              echo "interface.txt 已生成"
-              READY=true
-              break
-
-            fi
-
-            echo "等待中：$i/48"
-            sleep 10
-
-          done
-
-          if [ "$READY" != "true" ]; then
-
-            echo "等待超时：interface.txt 未生成"
-
-            echo "========== 数据目录 =========="
-
-            docker exec migu-parser sh -c \
-              'ls -lah /iptv/data; find /iptv/data -maxdepth 2 -type f' \
-              || true
-
-            echo "========== 容器日志 =========="
-
-            docker logs migu-parser --tail 250
-
-            exit 1
           fi
 
-      # 6. 检查咪咕播放列表接口
-      - name: Diagnose Migu service
-        run: |
-          set -e
-
-          echo "========== Docker status =========="
-          docker ps -a
-
-          echo "========== Migu data directory =========="
-
-          docker exec migu-parser sh -c \
-            'ls -lah /iptv/data'
-
-          echo "========== interface.txt =========="
-
-          docker exec migu-parser sh -c \
-            'wc -c /iptv/data/interface.txt'
-
-          echo "========== M3U response =========="
-
-          curl -sS --max-time 30 \
-            -D /tmp/migu_headers.txt \
-            http://127.0.0.1:1905/interface.m3u \
-            -o /tmp/migu_response.txt
-
-          echo "========== HTTP headers =========="
-          cat /tmp/migu_headers.txt
-
-          echo "========== Response preview =========="
-          head -c 1000 /tmp/migu_response.txt
-          echo
-
-      # 7. 获取咪咕播放列表
-      - name: Fetch Migu playlist
-        run: |
-          python scripts/fetch_migu.py \
-            --url http://127.0.0.1:1905/interface.m3u \
-            --output MiguTV.m3u \
-            --timeout 180
-
-      # 8. 校验咪咕播放列表
-      - name: Validate Migu playlist
-        run: |
-          set -e
-
-          test -s MiguTV.m3u
-
-          grep -q '^#EXTM3U' MiguTV.m3u
-
-          COUNT=$(grep -c '^#EXTINF:' MiguTV.m3u || true)
-
-          echo "咪咕频道数量：$COUNT"
-
-          if [ "$COUNT" -lt 1 ]; then
-            echo "没有获取到咪咕频道"
-            exit 1
-          fi
-
-      # 9. 合并陕西台和咪咕频道
+      # 9. 合并陕西与咪咕
       - name: Merge IPTV playlists
         run: |
+          set -e
+
           python scripts/merge_playlist.py \
             --input ShaanxiTV.m3u \
             --input MiguTV.m3u \
             --output IPTV.m3u
 
-      # 10. 输出播放列表统计
-      - name: Playlist statistics
+      # 10. 最终检查
+      - name: Validate final playlists
         run: |
-          echo "========== 陕西频道 =========="
-          grep -c '^#EXTINF:' ShaanxiTV.m3u || true
+          set -e
+
+          test -s MiguTV.m3u
+          test -s IPTV.m3u
 
           echo "========== 咪咕频道 =========="
-          grep -c '^#EXTINF:' MiguTV.m3u || true
+          grep -c '^#EXTINF:' MiguTV.m3u
 
-          echo "========== 合并后频道 =========="
-          grep -c '^#EXTINF:' IPTV.m3u || true
+          echo "========== 陕西频道 =========="
+          grep -c '^#EXTINF:' ShaanxiTV.m3u
 
-          echo "========== 文件大小 =========="
-          ls -lh ShaanxiTV.m3u MiguTV.m3u IPTV.m3u
+          echo "========== 合并频道 =========="
+          grep -c '^#EXTINF:' IPTV.m3u
 
-      # 11. 输出最终日志并清理容器
-      - name: Stop Migu parser
-        if: always()
-        run: |
-          echo "========== Final Docker logs =========="
+          echo "========== 检查本地地址 =========="
 
-          docker logs migu-parser --tail 150 || true
+          if grep -Eqi \
+            '127\.0\.0\.1|localhost|0\.0\.0\.0' \
+            MiguTV.m3u IPTV.m3u; then
+            echo "发现本地地址，停止提交"
+            exit 1
+          fi
 
-          echo "========== Remove container =========="
+          echo "未发现本地代理地址"
 
-          docker rm -f migu-parser || true
+          ls -lh MiguTV.m3u IPTV.m3u
 
-      # 12. 提交更新后的播放列表
+      # 11. 提交更新
       - name: Commit and push
         if: success()
         run: |
@@ -228,11 +252,27 @@ jobs:
           git config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add MiguTV.m3u IPTV.m3u
+          git add MiguTV.m3u IPTV.m3u playback.xml
 
           if git diff --cached --quiet; then
-            echo "播放列表没有变化，无需提交"
+            echo "播放列表没有变化"
           else
-            git commit -m "Update Migu IPTV playlist"
+            git commit -m "Update direct Migu IPTV playlist"
             git push origin main
+          fi
+
+      # 12. 失败时输出诊断信息
+      - name: Failure diagnostics
+        if: failure()
+        run: |
+          echo "========== 失败诊断 =========="
+
+          if [ -d /tmp/migu ]; then
+            echo "========== 文件列表 =========="
+            ls -lah /tmp/migu | head -n 40
+
+            echo "========== 咪咕频道文件 =========="
+            if [ -f /tmp/migu/interface.txt ]; then
+              head -n 30 /tmp/migu/interface.txt
+            fi
           fi
